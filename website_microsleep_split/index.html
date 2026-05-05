@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Monitoring EYEWAKE</title>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section id="startScreen" class="start-screen">
+    <div class="start-card">
+      <div class="brand-badge">EYEWAKE</div>
+      <h1>Driver Monitoring</h1>
+      <p class="muted">
+        Masukkan nama dan jenis kelamin terlebih dahulu agar rule BPM mengikuti profil pengemudi.
+      </p>
+
+      <label for="driverName">Nama Pengemudi / Penguji</label>
+      <input id="driverName" type="text" placeholder="Contoh: Andi">
+
+      <label for="driverGender">Jenis Kelamin</label>
+      <select id="driverGender">
+        <option value="">Pilih jenis kelamin</option>
+        <option value="pria">Pria</option>
+        <option value="perempuan">Perempuan</option>
+      </select>
+
+      <div class="rule-preview" id="startRulePreview">
+        Rule BPM aktif: -
+      </div>
+
+      <button onclick="startMonitoringSession()">Mulai Monitoring</button>
+    </div>
+  </section>
+
+  <main id="appScreen" class="app-screen hidden">
+    <header class="app-header">
+      <h1>DRIVER MONITORING EYEWAKE</h1>
+      <div id="clock">--</div>
+      <div class="driver-info" id="driverInfo">Driver: -</div>
+      <button class="secondary" onclick="changeDriver()">Ganti Driver</button>
+    </header>
+
+    <section class="dashboard">
+      <div class="card sensor-card" id="cardBpm">
+        <div class="card-title">💓 BPM</div>
+        <div id="bpm" class="value">-</div>
+        <small id="bpmRuleText">Rule: -</small>
+      </div>
+
+      <div class="card sensor-card" id="cardTilt">
+        <div class="card-title">🧠 Kemiringan</div>
+        <div id="tilt" class="value">-</div>
+        <small id="tiltInfo">Pitch</small>
+      </div>
+
+      <div class="card sensor-card" id="cardEye">
+        <div class="card-title">👁️ Mata</div>
+        <div id="eye" class="value">-</div>
+        <small id="eyeInfo">Status mata</small>
+      </div>
+
+      <div class="card status-full" id="statusCard">
+        <div class="card-title">🚨 Status</div>
+        <div id="status" class="value">Loading...</div>
+      </div>
+    </section>
+
+    <button onclick="toggleTest()" id="btnTest">🧪 Mode Pengujian</button>
+
+    <section id="testMode" class="panel test-mode hidden">
+      <h2>Mode Pengujian</h2>
+      <p class="muted" id="testDriverInfo">Penguji: -</p>
+      <button onclick="startTest()">Start</button>
+      <button class="secondary" onclick="stopTest()">Stop & Download Excel</button>
+      <div class="timer" id="timer">00:00</div>
+    </section>
+
+    <section class="panel">
+      <h3>Histori Microsleep</h3>
+      <div class="button-row">
+        <button onclick="downloadExcel(microData, 'history_microsleep')">Download</button>
+        <button class="delete" onclick="clearHistory('history_microsleep')">Hapus Semua</button>
+      </div>
+      <div class="table-wrap">
+        <table id="microTable"></table>
+      </div>
+    </section>
+  </main>
+
+  <div id="popup"></div>
+
+  <audio id="alarm">
+    <source src="https://www.soundjay.com/button/beep-07.wav">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
