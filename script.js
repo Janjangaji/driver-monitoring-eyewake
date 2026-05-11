@@ -16,7 +16,7 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
 const DEFAULT_MALE_THRESHOLD = 65;
-const DEFAULT_FEMALE_THRESHOLD = 45;
+const DEFAULT_FEMALE_THRESHOLD = 63;
 const DEFAULT_BPM_DURATION_MS = 5000;
 
 let currentData = {};
@@ -45,7 +45,7 @@ function el(id) {
 }
 
 function genderLabel(gender) {
-  if (gender === "pria") return "Pria";
+  if (gender === "pria") return "Laki-Laki";
   if (gender === "perempuan") return "Perempuan";
   return "-";
 }
@@ -83,7 +83,7 @@ function updateRuleTexts() {
   const active = getActiveThreshold();
   const gender = genderLabel(activeDriver.gender);
 
-  el("startRulePreview").innerText = `Rule BPM: Pria < ${male}, Perempuan < ${female}`;
+  el("startRulePreview").innerText = `Rule BPM: Laki-Laki < ${male}, Perempuan < ${female}`;
   el("bpmRuleText").innerText = activeDriver.gender ? `Rule ${gender}: BPM < ${active}` : "Rule: -";
 }
 
@@ -118,7 +118,19 @@ function loadBpmRules() {
     const data = snap.val() || {};
 
     bpmRules.maleThreshold = Number(data.male_threshold ?? DEFAULT_MALE_THRESHOLD);
-    bpmRules.femaleThreshold = Number(data.female_threshold ?? DEFAULT_FEMALE_THRESHOLD);
+
+    let firebaseFemaleThreshold = Number(data.female_threshold ?? DEFAULT_FEMALE_THRESHOLD);
+
+    if (!firebaseFemaleThreshold || firebaseFemaleThreshold === 45) {
+      firebaseFemaleThreshold = 63;
+
+      db.ref("settings/rules/bpm").update({
+        female_threshold: 63,
+        updated_at: new Date().toISOString()
+      });
+    }
+
+    bpmRules.femaleThreshold = firebaseFemaleThreshold;
     bpmRules.durationMs = Number(data.duration_ms ?? DEFAULT_BPM_DURATION_MS);
 
     if (activeDriver.gender) {
@@ -208,7 +220,7 @@ el("driverGender").addEventListener("change", () => {
   const label = genderLabel(selectedGender);
 
   if (!selectedGender) {
-    el("startRulePreview").innerText = `Rule BPM: Pria < ${bpmRules.maleThreshold}, Perempuan < ${bpmRules.femaleThreshold}`;
+    el("startRulePreview").innerText = `Rule BPM: Laki-Laki < ${bpmRules.maleThreshold}, Perempuan < ${bpmRules.femaleThreshold}`;
     return;
   }
 

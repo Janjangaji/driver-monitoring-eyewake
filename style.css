@@ -1,18 +1,41 @@
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg-1: #020617;
+  --bg-2: #0f172a;
+  --card: rgba(255, 255, 255, 0.075);
+  --card-border: rgba(255, 255, 255, 0.11);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --blue: #38bdf8;
+  --green: #22c55e;
+  --red: #ef4444;
+  --red-dark: #7f1d1d;
+  --radius: 20px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: 'Segoe UI', Arial, sans-serif;
-  background: linear-gradient(135deg, #020617, #0f172a);
-  color: white;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.16), transparent 35%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  color: var(--text);
 }
 
 .hidden {
   display: none !important;
 }
+
+/* ================= START SCREEN ================= */
 
 .start-screen {
   min-height: 100vh;
@@ -24,124 +47,186 @@ body {
 
 .start-card {
   width: 100%;
-  max-width: 420px;
-  padding: 22px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(18px);
+  max-width: 430px;
+  padding: 24px;
+  border-radius: 26px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px);
 }
 
 .brand-badge {
-  display: inline-block;
-  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.16);
-  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--blue);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
+.start-card h1 {
+  margin-top: 14px;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+/* ================= APP LAYOUT ================= */
+
 .app-screen {
   width: 100%;
-  max-width: 620px;
+  max-width: 680px;
   margin: auto;
-  padding-bottom: 18px;
+  padding: 10px 10px 24px;
 }
 
 .app-header {
-  padding: 14px 10px 4px;
+  padding: 12px 4px 6px;
   text-align: center;
 }
 
 h1 {
   text-align: center;
-  font-size: 24px;
-  margin: 12px 0 8px;
+  font-size: 26px;
+  margin: 10px 0 8px;
+  line-height: 1.18;
+  letter-spacing: 0.3px;
 }
 
 h2,
 h3 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
+  line-height: 1.2;
 }
 
 .muted,
 #clock,
 .driver-info,
 small {
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 13px;
 }
 
 .driver-info {
-  margin-top: 5px;
+  margin-top: 6px;
+  line-height: 1.5;
 }
+
+/* ================= DASHBOARD ================= */
 
 .dashboard {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  padding: 10px;
+  padding: 12px 0;
 }
 
 .card,
 .panel {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--card);
   backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 15px;
-  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
 }
 
 .card {
   text-align: center;
-}
-
-.panel {
-  margin: 10px;
+  min-height: 142px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .card-title {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   color: #e5e7eb;
+  margin-bottom: 8px;
+}
+
+.value {
+  font-size: 30px;
+  margin-top: 2px;
+  font-weight: 900;
+  line-height: 1.1;
 }
 
 .status-full {
   grid-column: span 3;
-}
-
-.value {
-  font-size: 24px;
-  margin-top: 6px;
-  font-weight: 700;
-}
-
-.normal {
-  color: #22c55e;
-}
-
-.danger {
-  color: #ffffff;
+  min-height: 125px;
 }
 
 #status {
-  font-size: 28px;
+  font-size: 34px;
+  margin-top: 12px;
 }
+
+.normal {
+  color: var(--green);
+}
+
+.danger {
+  color: white;
+}
+
+.sensor-card.active-alert {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.96), rgba(239, 68, 68, 0.94));
+  border-color: rgba(254, 202, 202, 0.5);
+  box-shadow: 0 16px 35px rgba(239, 68, 68, 0.26);
+  animation: alertPulse 1.2s infinite;
+}
+
+.sensor-card.active-alert .card-title,
+.sensor-card.active-alert .value,
+.sensor-card.active-alert small {
+  color: white;
+}
+
+@keyframes alertPulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.015);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ================= FORM ================= */
 
 input,
 select {
   width: 100%;
-  margin: 7px 0 12px;
-  padding: 10px;
-  border: none;
-  border-radius: 10px;
+  margin: 7px 0 14px;
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.10);
   color: white;
   outline: none;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
 }
 
 select option {
@@ -152,62 +237,61 @@ label {
   display: block;
   color: #e2e8f0;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  margin-top: 4px;
 }
+
+/* ================= BUTTON ================= */
 
 button {
   width: 100%;
-  padding: 10px;
-  margin-top: 8px;
+  min-height: 46px;
+  padding: 12px 14px;
+  margin-top: 9px;
   border: none;
-  border-radius: 10px;
+  border-radius: 14px;
   background: linear-gradient(135deg, #3b82f6, #06b6d4);
   color: white;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: 0 12px 26px rgba(14, 165, 233, 0.22);
+}
+
+button:active {
+  transform: scale(0.985);
 }
 
 button.secondary {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: none;
 }
 
 button.delete,
 .delete {
   background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 12px 26px rgba(239, 68, 68, 0.20);
 }
 
-table button {
-  padding: 6px;
-  margin: 0;
-  border-radius: 7px;
+#btnTest {
+  margin: 12px 0;
 }
 
-.button-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+/* ================= PANEL ================= */
+
+.panel {
+  margin: 12px 0;
 }
 
 .rule-preview {
-  padding: 10px;
-  margin: 8px 0;
-  border-radius: 12px;
-  background: rgba(56, 189, 248, 0.10);
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.12);
   color: #bae6fd;
   font-size: 13px;
   text-align: center;
-}
-
-.sensor-card.active-alert {
-  background: linear-gradient(135deg, rgba(127, 29, 29, 0.95), rgba(239, 68, 68, 0.92));
-  border-color: rgba(254, 202, 202, 0.45);
-  box-shadow: 0 10px 28px rgba(127, 29, 29, 0.35);
-}
-
-.sensor-card.active-alert .card-title,
-.sensor-card.active-alert .value,
-.sensor-card.active-alert small {
-  color: #ffffff;
+  line-height: 1.5;
 }
 
 .test-mode {
@@ -215,51 +299,171 @@ table button {
 }
 
 .timer {
-  font-size: 34px;
-  font-weight: 800;
-  margin-top: 12px;
-  color: #38bdf8;
+  font-size: 42px;
+  font-weight: 900;
+  margin-top: 14px;
+  color: var(--blue);
+  letter-spacing: 1px;
 }
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ================= TABLE ================= */
 
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  margin-top: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 table {
   width: 100%;
-  min-width: 560px;
-  font-size: 11px;
+  min-width: 650px;
+  font-size: 12px;
   border-collapse: collapse;
 }
 
 th {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 7px;
+  background: rgba(255, 255, 255, 0.10);
+  padding: 10px 8px;
+  color: #e2e8f0;
+  white-space: nowrap;
 }
 
 td {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 7px;
+  padding: 10px 8px;
   text-align: center;
+  color: #e5e7eb;
 }
+
+table button {
+  min-height: 34px;
+  padding: 7px;
+  margin: 0;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+/* ================= POPUP ================= */
 
 #popup {
   position: fixed;
-  top: 20px;
-  right: 20px;
-  max-width: 280px;
+  top: 16px;
+  left: 14px;
+  right: 14px;
+  max-width: 420px;
+  margin: auto;
   background: #dc2626;
   color: white;
-  padding: 12px;
-  border-radius: 12px;
+  padding: 14px;
+  border-radius: 16px;
   display: none;
-  font-weight: 700;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-  z-index: 20;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.40);
+  z-index: 99;
 }
 
-@media (max-width: 520px) {
+/* ================= MOBILE ================= */
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(circle at top, rgba(56, 189, 248, 0.13), transparent 32%),
+      linear-gradient(180deg, #020617, #0f172a);
+  }
+
+  .app-screen {
+    max-width: 100%;
+    padding: 8px 12px 24px;
+  }
+
+  .app-header {
+    padding-top: 8px;
+  }
+
+  h1 {
+    font-size: 23px;
+    margin-top: 8px;
+  }
+
+  .driver-info {
+    font-size: 12px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  .card {
+    min-height: 125px;
+    padding: 14px 10px;
+    border-radius: 18px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .value {
+    font-size: 28px;
+  }
+
+  small {
+    font-size: 12px;
+  }
+
+  .status-full {
+    grid-column: span 2;
+    min-height: 118px;
+  }
+
+  #status {
+    font-size: 34px;
+  }
+
+  .panel {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .start-card {
+    padding: 22px;
+  }
+
+  .start-card h1 {
+    font-size: 28px;
+  }
+
+  button {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  .timer {
+    font-size: 44px;
+  }
+
+  .button-row {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    min-width: 720px;
+  }
+}
+
+@media (max-width: 390px) {
   .dashboard {
     grid-template-columns: 1fr;
   }
@@ -268,7 +472,19 @@ td {
     grid-column: span 1;
   }
 
-  .button-row {
-    grid-template-columns: 1fr;
+  .card {
+    min-height: 118px;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+
+  .value {
+    font-size: 27px;
+  }
+
+  #status {
+    font-size: 32px;
   }
 }
